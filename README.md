@@ -1,55 +1,71 @@
-Proyecto: TechLab - Sistema de Gestión de Productos y Pedidos Descripción
+TechLab - Sistema de Gestión de Productos y Pedidos
+Descripción
 
-TechLab es un proyecto de gestión de productos y pedidos desarrollado en Java, pensado como un mini e-commerce de productos tecnológicos. Permite registrar, actualizar, eliminar y listar productos, así como crear pedidos compuestos por múltiples productos, calculando automáticamente subtotales y totales.
-
-El sistema está diseñado con programación orientada a objetos, utilizando clases como Producto, Laptop, Smartphone, Pedido, LineaPedido y servicios como ProductoService y PedidoService para organizar la lógica de negocio.
-
-Además, incorpora persistencia de datos en formato JSON mediante la librería Gson, permitiendo guardar y cargar los productos automáticamente entre ejecuciones del programa. También cuenta con productos por defecto cargados al iniciar, para facilitar pruebas y demostraciones.
+TechLab es un sistema de gestión de inventario y pedidos desarrollado en Java, que permite administrar productos electrónicos (laptops, smartphones y productos genéricos), realizar pedidos y mantener un historial de compras. El sistema almacena los datos de productos y pedidos en archivos JSON, lo que permite persistencia entre sesiones.
 
 Funcionalidades principales
+Gestión de Productos
 
-Gestión de productos
+Agregar productos: Permite agregar laptops, smartphones o productos genéricos, con sus características específicas (procesador, RAM, almacenamiento, sistema operativo para laptops; marca, RAM, almacenamiento, pantalla para smartphones).
 
-Agregar productos tecnológicos (Laptop, Smartphone y genéricos).
+Listar productos: Muestra un listado completo de todos los productos registrados con sus detalles (ID, nombre, precio, stock, etc.).
 
-Listar todos los productos disponibles.
+Editar productos: Permite actualizar precio y stock de un producto existente.
 
-Actualizar precio y stock de productos existentes.
+Eliminar productos: Elimina productos del inventario mediante su ID.
 
-Eliminar productos con confirmación.
+Gestión de Pedidos
 
-Gestión de pedidos
+Crear pedidos: Se pueden agregar múltiples productos a un pedido, indicando cantidad por producto. Se valida que haya stock suficiente.
 
-Crear pedidos seleccionando productos y cantidad deseada.
+Mostrar pedidos: Lista los pedidos realizados, mostrando detalle de cada producto, cantidad, subtotal y total del pedido.
 
-Cálculo automático de subtotales y total del pedido.
+Persistencia
 
-Descuento automático de stock al realizar pedidos.
+Los productos se almacenan en productos.json y los pedidos en pedidos.json.
 
-Listar todos los pedidos realizados.
+Al iniciar el sistema, se cargan los datos existentes; al salir, se guardan automáticamente los cambios.
 
-Persistencia de datos
+Estructura del proyecto
 
-Guardado y carga de productos desde un archivo JSON.
+Producto → Clase base de todos los productos.
 
-Productos por defecto cargados al iniciar para facilitar la prueba.
+Laptop y Smartphone → Subclases de Producto con atributos específicos.
 
-Tecnologías utilizadas
+LineaPedido → Representa un producto específico y su cantidad dentro de un pedido.
 
-Java (POO, ArrayList, Scanner).
+Pedido → Contiene varias líneas de pedido y calcula el total.
 
-Gson (para persistencia en JSON).
+ProductoService → Maneja las operaciones CRUD de los productos y la persistencia en JSON.
 
-IDE recomendado: IntelliJ IDEA, Eclipse o NetBeans.
+PedidoService → Maneja la creación de pedidos, visualización y persistencia en JSON.
 
-Posibles mejoras futuras
+Main → Interfaz de consola que permite interactuar con el sistema mediante un menú.
 
-Interfaz gráfica (GUI) usando JavaFX o Swing.
+Tecnologías
 
-Sistema de usuarios y autenticación.
+Java 8 o superior
 
-Categorías y filtros avanzados para productos.
+Librería Gson para serialización y deserialización JSON
 
-Persistencia de pedidos también en JSON o base de datos.
+Uso
 
-Si quieres, puedo hacer una versión más corta y directa, que quede lista para pegar en GitHub, sin tanto detalle técnico pero igual profesional para el profe.
+Ejecutar Main.java.
+
+Seleccionar opciones del menú:
+
+Agregar producto
+
+Listar productos
+
+Buscar/Actualizar producto
+
+Eliminar producto
+
+Crear un pedido
+
+Listar pedidos
+
+Salir
+
+Los cambios se guardan automáticamente al salir del programa.
