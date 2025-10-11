@@ -1,2 +1,0 @@
-# Talento_Proyecto
-Proyecto_TalentoTECH
